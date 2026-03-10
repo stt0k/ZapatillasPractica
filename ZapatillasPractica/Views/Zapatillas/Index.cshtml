@@ -1,0 +1,16 @@
+﻿@model IEnumerable<ZapatillasPractica.Models.Zapatilla>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Zapatillas</h1>
+
+<ul class="">
+    @foreach (var item in Model)
+    {
+        <li>
+            <a asp-controller="Zapatillas" asp-action="Details" asp-route-zapa="@item.IdProducto">@item.Nombre</a>
+        </li>
+    }
+</ul>

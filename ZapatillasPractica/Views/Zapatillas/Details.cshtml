@@ -1,0 +1,50 @@
+﻿@model Zapatilla
+
+@{
+    ImagenZapatilla zapa = (ImagenZapatilla)ViewData["IMAGEN"];
+}
+
+<h1 class="mb-2">Zapatilla</h1>
+
+<ul class="list-group">
+    <li class="list-group-item list-group-item-danger">
+        Id: @Model.IdProducto
+    </li>
+    <li class="list-group-item list-group-item-info">
+        Nombre: @Model.Nombre
+    </li>
+    <li class="list-group-item list-group-item-info">
+        Descripcion: @Model.Descripcion
+    </li>
+    <li class="list-group-item list-group-item-info">
+        Precio: @Model.Precio
+    </li>
+</ul>
+
+<div class="contenedor">
+    @await Html.PartialAsync("_ZapatillasPartial", zapa)
+</div>
+
+@section Scripts{
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(document).ready( function() {
+            $(document).on("click", ".cambiar", function(e) {
+                e.preventDefault();
+
+                var posicion = $(this).data("posicion");
+                var zapa = $(this).data("zapa")
+
+                $.ajax({
+                    url: "/Zapatillas/GetImagenes",
+                    type: "GET",
+                    data: {posicion: posicion, zapa: zapa},
+                    success: function (data) {
+                        $(".contenedor").html(data);
+                    }
+                })
+            })
+        })
+    </script>
+}

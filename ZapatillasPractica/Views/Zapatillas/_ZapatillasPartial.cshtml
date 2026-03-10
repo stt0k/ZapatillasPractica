@@ -1,0 +1,32 @@
+﻿@model ImagenZapatilla
+
+<h3 style="color:blue" class="my-2">
+    Registro @ViewData["POSICION"] de @ViewData["ULTIMO"]
+</h3>
+
+<div>
+    <ul class="list-group list-group-horizontal">
+        <li class="list-group-item">
+            <a href="#" class="cambiar" data-zapa="@Model.IdProducto" data-posicion="1">
+                Primero
+            </a>
+        </li>
+        <li class="list-group-item">
+            <a href="#" class="cambiar" data-zapa="@Model.IdProducto" data-posicion="@ViewData["ANTERIOR"]">
+                Anterior
+            </a>
+        </li>
+        <li class="list-group-item">
+            <a href="#" class="cambiar" data-zapa="@Model.IdProducto" data-posicion="@ViewData["SIGUIENTE"]">
+                Siguiente
+            </a>
+        </li>
+        <li class="list-group-item">
+            <a href="#" class="cambiar" data-zapa="@Model.IdProducto" data-posicion="@ViewData["ULTIMO"]">
+                Último
+            </a>
+        </li>
+    </ul>
+</div>
+
+<img src="@Model.Imagen" style="width: 150px; height: 150px" />
